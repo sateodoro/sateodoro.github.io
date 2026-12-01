@@ -899,9 +899,9 @@ h2::after { margin-left: 20px; }
 .entries-news .entry { grid-template-columns: 88px minmax(0, 1fr); gap: 24px; }
 /* hover: contact icons only change colour; publication cards keep their slight float (Sam, 2026-12-01) */
 .contact a:hover, .contact a:focus-visible { transform: none; }
-/* phones: left-aligned text (justify leaves big gaps in a narrow column) */
+/* justified text only in About and News; Education left-aligned (Sam, 2026-12-01: "only about me and news") */
+.entries:not(.entries-news) .entry-body { text-align: left; }
 @media (max-width: 640px) {
-  .item, .entry-body { text-align: left; }
   .entries-news .entry { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; }
   .keywords { column-gap: 8px; }
 }
