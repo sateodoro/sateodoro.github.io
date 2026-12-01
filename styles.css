@@ -858,3 +858,72 @@ html, body { overflow-x: clip; }
 [data-theme="light"] .contact a:hover .ms, [data-theme="light"] .contact a:focus-visible .ms,
 [data-theme="light"] .chip:hover .ms, [data-theme="light"] .chip:focus-visible .ms, [data-theme="light"] section .chip:hover .ms,
 [data-theme="light"] .theme-toggle:hover .ms, [data-theme="light"] .theme-toggle:focus-visible .ms { color: #fff; }
+
+/* ── unslop pass (Sam, 2026-12-01) ──────────────────────────────────────────
+   Solid name, no heading/news icons, lighter weights, tighter News dates, left-aligned text on phones,
+   gradient option F (conic photo ring, soft two-corner hover fill), clearer header glow,
+   Lucide outline icons with one 1.5px stroke (sprite in index.html). */
+/* name: solid colour, lighter weight. The glow behind the photo stays (Sam, 2026-12-01) */
+/* light mode: the faint glow showed rings (banding); fewer, softer steps and a wider blur */
+/* glow clearer (Sam, 2026-12-01) */
+.masthead::before { background: radial-gradient(closest-side in oklab, rgba(59,130,246,.34), rgba(45,212,191,.16) 55%, rgba(45,212,191,0)); }
+:root[data-theme="light"] .masthead::before { opacity: 1; filter: blur(40px);
+  background: radial-gradient(closest-side in oklab, rgba(59,130,246,.22), rgba(45,212,191,.11) 60%, rgba(45,212,191,0)); }
+.masthead h1 { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--ink); font-weight: 600; letter-spacing: -.02em; }
+/* headings: no icon tiles, lighter weight; the line reaches the right edge */
+.h-ic { display: none; }
+h2 { position: relative; font-weight: 500; gap: 0; }
+h2::after { margin-left: 20px; }
+.anchor { position: absolute; right: -28px; margin: 0; }
+.pub-title { font-weight: 600; }
+.entry-body strong, .pub-authors strong, strong, b { font-weight: 600; }
+.keywords li { font-weight: 500; }
+.n-ic { display: none; }
+/* outline icons, one stroke (1.5px at every size) */
+.ic { display: block; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; }
+.contact .ic, .theme-toggle .ic { width: 20px; height: 20px; }
+.chip .ic, .keywords .ic { width: 15px; height: 15px; }
+.keywords .ic { color: var(--au-teal); }
+.chip .ic { color: var(--c); }
+.chip:hover .ic, .chip:focus-visible .ic { color: inherit; }
+.theme-toggle .icon-moon { display: none; }
+[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+/* keywords: Diffusion Models and Training-Free Methods on the second line (Sam, 2026-12-01) */
+.keywords li.kw-break { flex-basis: 100%; height: 0; padding: 0; border: 0; margin: 0; background: none; }
+/* row spacing from margins, so the empty break row adds no extra gap */
+.keywords { row-gap: 0; margin-top: 19px; }
+.keywords li:not(.kw-break) { margin-block: 5px; }
+@media (max-width: 640px) { .keywords { margin-top: 20px; } .keywords li:not(.kw-break) { margin-block: 4px; } }
+/* News: date column fits the date, no wide gap */
+.entries-news .entry { grid-template-columns: 88px minmax(0, 1fr); gap: 24px; }
+/* hover: contact icons only change colour; publication cards keep their slight float (Sam, 2026-12-01) */
+.contact a:hover, .contact a:focus-visible { transform: none; }
+/* phones: left-aligned text (justify leaves big gaps in a narrow column) */
+@media (max-width: 640px) {
+  .item, .entry-body { text-align: left; }
+  .entries-news .entry { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; }
+  .keywords { column-gap: 8px; }
+}
+/* gradient option F (Sam, 2026-12-01): same three aurora colours.
+   Photo ring: a swirl (conic) around the circle. Buttons on hover: two large soft patches (blue lower left,
+   aquamarine upper right) over teal. Mixed in oklab so the blends stay clean. Every layer carries border-box
+   so nothing tiles under the transparent border. */
+:root {
+  --ring: conic-gradient(from 200deg in oklab, #3b82f6, #2dd4bf 30%, #5ef2c9 50%, #2dd4bf 70%, #3b82f6) border-box;
+  --mesh:
+    radial-gradient(130% 170% at 0% 100% in oklab, #3b82f6 0%, transparent 65%) border-box,
+    radial-gradient(130% 170% at 100% 0% in oklab, #5ef2c9 0%, transparent 65%) border-box,
+    linear-gradient(#2dd4bf, #2dd4bf) border-box;
+}
+:root[data-theme="light"] {
+  --ring: conic-gradient(from 200deg in oklab, #2563eb, #0d9488 30%, #10b981 50%, #0d9488 70%, #2563eb) border-box;
+  --mesh:
+    radial-gradient(130% 170% at 0% 100% in oklab, #2563eb 0%, transparent 65%) border-box,
+    radial-gradient(130% 170% at 100% 0% in oklab, #10b981 0%, transparent 65%) border-box,
+    linear-gradient(#0d9488, #0d9488) border-box;
+}
+.avatar, .avatar-fallback { background: linear-gradient(var(--bg), var(--bg)) padding-box, var(--ring); }
+.contact a:hover, .contact a:focus-visible,
+.chip:hover, .chip:focus-visible, section .chip:hover,
+.theme-toggle:hover, .theme-toggle:focus-visible { background: var(--mesh); }
