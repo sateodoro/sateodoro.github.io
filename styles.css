@@ -749,6 +749,7 @@ section:has(#about)        { --c: var(--au-blue); }
 section:has(#news)         { --c: var(--au-teal); }
 section:has(#education)    { --c: var(--au-aqua); }
 section:has(#publications) { --c: var(--au-blue); }
+section:has(#service)      { --c: var(--au-teal); }
 
 /* header tiles: one colour, the aurora teal */
 .contact a:nth-child(n) { color: var(--au-teal); }
@@ -927,3 +928,6 @@ h2::after { margin-left: 20px; }
 .contact a:hover, .contact a:focus-visible,
 .chip:hover, .chip:focus-visible, section .chip:hover,
 .theme-toggle:hover, .theme-toggle:focus-visible { background: var(--mesh); }
+
+/* academic service: one row per role, venues inline */
+section:has(#service) .entry-body { text-align: left; }
